@@ -49,7 +49,7 @@ The dinosaur jumps over cacti with physics-based parabolic arcs, obstacles spawn
 
 <div align="center">
 
-https://github.com/EswarTej-1618/DinoSilicon/Demo.mp4
+https://github.com/EswarTej-1618/DinoSilicon/blob/main/Demo.mp4
 
 *▶️ Watch the full gameplay demo above — the dinosaur jumping over cacti in real-time, all driven by FPGA logic!*
 
