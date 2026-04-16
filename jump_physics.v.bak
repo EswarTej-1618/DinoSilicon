@@ -1,0 +1,45 @@
+module jump_physics (
+    input clk,          // Connect to PLL c0
+    input btn_jump,     // Connect to PIN_A7 (KEY1)
+    input reset,        // Connect to PIN_C10 (SW0)
+    output [8:0] jump_val
+);
+
+reg [8:0] pos = 0;
+reg jumping = 0;
+integer count = 0;
+integer t = 0;
+parameter JUMP_LIMIT = 28; // Higher = Higher jump
+
+assign jump_val = pos;
+
+always @(posedge clk) begin
+    if (reset) begin
+        pos <= 0;
+        jumping <= 0;
+        t <= 0;
+    end else begin
+        if (!jumping && !btn_jump) begin // Button is active low
+            jumping <= 1;
+            t <= 0;
+        end
+        
+        if (jumping) begin
+            count <= count + 1;
+            if (count >= 1562500) begin // Speed of the jump
+                t <= t + 1;
+                count <= 0;
+            end
+            
+            // Parabolic Jump Formula: y = (L*t) - (t^2/2)
+            pos <= (t * 14) - (t * t / 2);
+            
+            if (t > JUMP_LIMIT) begin
+                jumping <= 0;
+                pos <= 0;
+                t <= 0;
+            end
+        end
+    end
+end
+endmodule

@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Sun Apr  5 05:54:40 2026
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : vga
+Top-level Entity Name : vga
+Family : MAX 10
+Total logic elements : 1,553
+    Total combinational functions : 1,541
+    Dedicated logic registers : 360
+Total registers : 360
+Total pins : 19
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 1
+Total PLLs : 1
+UFM blocks : 0
+ADC blocks : 0
